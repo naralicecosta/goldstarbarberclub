@@ -458,7 +458,7 @@ var CONFIG = {
 
     /* ---------- Topo: entrada ---------- */
     var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: function () { doc.classList.add('pronto'); } });
-    tl.from('.hero__titulo .r', { yPercent: 30, duration: 1.1, stagger: .1, ease: 'power3.out' }, 0)
+    tl.from('.hero__titulo .r', { yPercent: 30, duration: 1.1, stagger: .1, ease: 'power3.out', immediateRender: false }, 0)
       .to('.hero__onde', { opacity: 1, duration: .7 }, .3)
       .fromTo('.hero__rodape', { y: 26 }, { y: 0, opacity: 1, duration: .9 }, .5)
       .call(function () { window.FIO_hero = true; window.dispatchEvent(new Event('fio:hero')); }, null, .2);
@@ -656,7 +656,6 @@ var CONFIG = {
       var f = etapas.shift();
       if (f) { f(); setTimeout(proxima, 0); } else ScrollTrigger.refresh();
     })();
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
   // SplitText mede as linhas: espera as fontes (no máximo 1,5 s)
   var feito = false;
