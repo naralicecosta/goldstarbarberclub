@@ -486,6 +486,7 @@ var CONFIG = {
         onUpdate: function () {
           var P = this.progress(), w = palco.clientWidth;
           window.FIO_rolagem = P;
+          window.dispatchEvent(new Event('fio:scroll'));
           var ponta = window.FIO_ponta(P, w, window.FIO_compr || w * .62);
           gsap.set(linha, { scaleX: Math.min(Math.max(ponta / w, 0), 1) });
           if (P > .04 && !doc.classList.contains('casa-a-vista')) doc.classList.add('casa-a-vista');

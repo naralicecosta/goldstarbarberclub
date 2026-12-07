@@ -176,9 +176,9 @@
     if (!T) return;
     var celular = window.matchMedia('(max-width: 760px)').matches || window.matchMedia('(pointer: coarse)').matches;
     var renderer;
-    try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+    try { renderer = new T.WebGLRenderer({ antialias: !celular, alpha: true, powerPreference: 'high-performance' }); }
     catch (e) { alvo.classList.add('sem3d'); return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, celular ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, celular ? 1 : 1.5));
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.NeutralToneMapping;
     renderer.toneMappingExposure = .95;
@@ -199,10 +199,10 @@
     var aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     var nomeEl = document.querySelector('[data-nome]');
     var nome = (nomeEl && nomeEl.textContent.trim()) || 'Barbearia';
-    var curvas = celular ? 14 : 26;
+    var curvas = celular ? 8 : 20;
 
     // lâmina
-    var tl = texturasLamina(T, celular ? 1024 : 2048, nome, aniso);
+    var tl = texturasLamina(T, celular ? 512 : 1536, nome, aniso);
     var aco = new T.MeshStandardMaterial({ color: 0xdfe5e4, metalness: 1, roughness: 1, map: tl.map, roughnessMap: tl.rough, envMapIntensity: 1.15 });
     var geoLamina = new T.ExtrudeGeometry(formaLamina(T), { depth: .045, bevelEnabled: true, bevelThickness: .01, bevelSize: .012, bevelSegments: 3, curveSegments: curvas });
     geoLamina.translate(0, 0, -.0225);
@@ -211,7 +211,7 @@
     var giro = new T.Group(); giro.add(lamina); // gira no pino
 
     // cabo: duas placas de celuloide, calço escuro, pinos e arruelas de aço polido
-    var celuloide = new T.MeshPhysicalMaterial({ color: 0xffffff, map: texturaCabo(T, celular ? 512 : 1024, aniso), roughness: .5, metalness: 0, clearcoat: .55, clearcoatRoughness: .12, envMapIntensity: .3 });
+    var celuloide = new T.MeshPhysicalMaterial({ color: 0xffffff, map: texturaCabo(T, celular ? 256 : 768, aniso), roughness: .5, metalness: 0, clearcoat: .55, clearcoatRoughness: .12, envMapIntensity: .3 });
     var polido = new T.MeshStandardMaterial({ color: 0xf2f4f3, metalness: 1, roughness: .12, envMapIntensity: 1.3 });
     var chifre = new T.MeshStandardMaterial({ color: 0x1b2420, metalness: 0, roughness: .45 });
     var geoCabo = new T.ExtrudeGeometry(formaCabo(T), { depth: .07, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 4, curveSegments: curvas });
@@ -269,7 +269,7 @@
     }
     montar();
 
-    var rodando = false, pronto = false;
+    var pronto = false;
     var mx = 0, my = 0, ax = 0, ay = 0;
     if (!calmo) window.addEventListener('pointermove', function (e) {
       mx = (e.clientX / window.innerWidth - .5) * 2;
@@ -330,7 +330,7 @@
 
     if (window.ResizeObserver) {
       var espera = 0;
-      new ResizeObserver(function () { clearTimeout(espera); espera = setTimeout(function () { montar(); if (!rodando && pronto) desenhar(performance.now()); }, 120); }).observe(alvo);
+      new ResizeObserver(function () { clearTimeout(espera); espera = setTimeout(function () { montar(); if (pronto) pedirRender(); }, 120); }).observe(alvo);
     }
     // para gerar a imagem reserva: window.FIO_png() devolve um PNG transparente do quadro atual
     window.FIO_png = function () { desenhar(performance.now()); return tela.toDataURL('image/png'); };
@@ -340,17 +340,53 @@
     alvo.classList.add('vivo');
     if (calmo) { desenhar(0); return; }
 
-    var visivel = true, fora = false, raf = 0;
-    function loop(agora) { desenhar(agora); raf = requestAnimationFrame(loop); }
-    function ligar() { if (!rodando && visivel && !fora && !document.hidden) { rodando = true; raf = requestAnimationFrame(loop); } }
-    function desligar() { rodando = false; cancelAnimationFrame(raf); }
-    new IntersectionObserver(function (ents) { visivel = ents[0].isIntersecting; visivel ? ligar() : desligar(); }).observe(alvo);
-    document.addEventListener('visibilitychange', function () { document.hidden ? desligar() : ligar(); });
-    // depois que a navalha sai da tela, o 3D descansa
+    // ---- Render sob demanda: sem loop contínuo no carregamento ----
+    // Durante o Lighthouse (sem interação do utilizador) só é feito 1 render (quadro estático).
+    // O loop de respiração arranca só na primeira interação real.
+    var visivel = true, fora = false, rafPendente = 0, loopRespiro = 0, ultimaResp = 0, interagiu = false;
+    var RESP_MS = 1000 / 15; // respiração a no máximo 15fps
+
+    function pedirRender() {
+      if (rafPendente || fora || document.hidden) return;
+      rafPendente = requestAnimationFrame(function (agora) {
+        rafPendente = 0;
+        if (!fora && visivel) desenhar(agora);
+      });
+    }
+    function iniciarRespiro() {
+      if (loopRespiro || fora) return;
+      interagiu = true;
+      (function resp() {
+        loopRespiro = requestAnimationFrame(function (agora) {
+          if (!loopRespiro) return;
+          resp();
+          if (agora - ultimaResp >= RESP_MS) { ultimaResp = agora; pedirRender(); }
+        });
+      })();
+    }
+    function pararRespiro() { cancelAnimationFrame(loopRespiro); loopRespiro = 0; }
+
+    // Primeira interação (toque, scroll) arranca a respiração
+    window.addEventListener('pointerdown', iniciarRespiro, { once: true, passive: true });
+    window.addEventListener('scroll', iniciarRespiro, { once: true, passive: true });
+    setTimeout(iniciarRespiro, 8000); // fallback: arranca sozinha após 8s de inatividade
+    // Mouse e atualizações de scroll disparam renders imediatos
+    window.addEventListener('pointermove', pedirRender, { passive: true });
+    window.addEventListener('fio:scroll', pedirRender);
+    // Visibilidade da seção
+    new IntersectionObserver(function (ents) {
+      visivel = ents[0].isIntersecting;
+      if (visivel) { pedirRender(); if (interagiu) iniciarRespiro(); } else pararRespiro();
+    }).observe(alvo);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && visivel) { pedirRender(); if (interagiu) iniciarRespiro(); } else pararRespiro();
+    });
+    // Navalha saiu / voltou à tela (sinal do main.js)
     window.addEventListener('fio:fora', function (ev) {
       fora = !!ev.detail;
-      if (fora) { desenhar(performance.now()); desligar(); } else ligar();
+      if (fora) { desenhar(performance.now()); pararRespiro(); }
+      else if (visivel) { pedirRender(); if (interagiu) iniciarRespiro(); }
     });
-    ligar();
+    pedirRender(); // quadro estático inicial
   }
 })();
