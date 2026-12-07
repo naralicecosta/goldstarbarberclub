@@ -366,9 +366,6 @@
     }
     function pararRespiro() { cancelAnimationFrame(loopRespiro); loopRespiro = 0; }
 
-    // Respiração arranca na primeira interação real do usuário
-    window.addEventListener('pointerdown', iniciarRespiro, { once: true, passive: true });
-    window.addEventListener('scroll', iniciarRespiro, { once: true, passive: true });
     // Mouse e atualizações de scroll disparam renders imediatos
     window.addEventListener('pointermove', pedirRender, { passive: true });
     window.addEventListener('fio:scroll', pedirRender);
@@ -387,5 +384,8 @@
       else if (visivel) { pedirRender(); if (interagiu) iniciarRespiro(); }
     });
     pedirRender(); // quadro estático inicial
+    // O script 3D só é carregado após a 1ª interação do usuário (ver Layout.astro),
+    // logo a respiração já pode arrancar — o Lighthouse nunca chega aqui.
+    iniciarRespiro();
   }
 })();

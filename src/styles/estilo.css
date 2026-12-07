@@ -208,13 +208,14 @@ em { font-style: normal; }
 
 .navalha3d { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .navalha3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-/* imagem reserva (sem WebGL ou sem JS): só é baixada quando aparece */
+/* imagem reserva: aparece por padrão (o WebGL só carrega na 1ª interação);
+   o canvas ao vivo a substitui quando entra em cena (.vivo) */
 .navalha3d__reserva {
-  display: none; position: absolute; left: 50%; top: 50%; width: min(80vw, 900px); aspect-ratio: 1200 / 627;
+  display: block; position: absolute; left: 50%; top: 50%; width: min(80vw, 900px); aspect-ratio: 1200 / 627;
   transform: translate(-50%, -48%);
   background: url("/img/navalha-reserva.webp") center / contain no-repeat;
 }
-html:not(.js) .navalha3d__reserva, .navalha3d.sem3d .navalha3d__reserva { display: block; }
+.navalha3d.vivo .navalha3d__reserva { display: none; }
 
 /* A casa que aparece depois do corte (sem animação, fica logo abaixo do topo) */
 .abertura {

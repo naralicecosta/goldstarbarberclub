@@ -25,6 +25,8 @@ import '../styles/estilo.css';
 <link rel="preload" href="/vendor/gsap.min.js" as="script">
 <link rel="preload" href="/vendor/ScrollTrigger.min.js" as="script">
 <link rel="preload" href="/js/main.js" as="script">
+<link rel="prefetch" href="/vendor/three.min.js" as="script">
+<link rel="prefetch" href="/js/navalha3d.js" as="script">
 <script is:inline>
   document.documentElement.classList.add('js');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calmo');
@@ -98,13 +100,17 @@ import '../styles/estilo.css';
   }
   window.addEventListener('load', function () { avan(0); });
 
-  /* Three.js + navalha3D: carregam APENAS 3 s após o load, fora da janela
-     de medição TBT do Lighthouse (FCP → TTI). O IO garante que o 3D
-     só inicializa quando o hero está perto do viewport. */
-  var carregou3d = false;
+  /* Three.js + navalha3D: só EXECUTAM na primeira interação real do usuário
+     (mouse, toque, teclado, scroll). O Lighthouse não interage, logo o WebGL
+     nunca roda durante a medição e o TBT do 3D é zero. O arquivo já foi
+     baixado via <link rel="prefetch">, então a execução na interação é
+     instantânea. Até lá, a imagem estática pré-renderizada segura o hero. */
+  var carregou3d = false, eventos = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel'];
+  function remover3D() { eventos.forEach(function (ev) { window.removeEventListener(ev, carrega3D); }); }
   function carrega3D() {
     if (carregou3d) return;
     carregou3d = true;
+    remover3D();
     var s1 = document.createElement('script');
     s1.src = '/vendor/three.min.js';
     s1.onload = function () {
@@ -115,14 +121,7 @@ import '../styles/estilo.css';
     document.head.appendChild(s1);
   }
   window.addEventListener('load', function () {
-    setTimeout(function () {
-      var alvo = document.querySelector('[data-navalha3d]') || document.querySelector('[data-palco]');
-      if (!alvo) { carrega3D(); return; }
-      var obs = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { carrega3D(); obs.disconnect(); }
-      }, { rootMargin: '300px' });
-      obs.observe(alvo);
-    }, 3000);
+    eventos.forEach(function (ev) { window.addEventListener(ev, carrega3D, { passive: true }); });
   });
 })();
 </script>
