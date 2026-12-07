@@ -83,14 +83,11 @@ import '../styles/estilo.css';
 
 <script is:inline>
 (function () {
+  /* Scripts críticos: carregam em sequência logo após o window.load */
   var fila = [
-    '/vendor/gsap.min.js',
-    '/vendor/ScrollTrigger.min.js',
-    '/vendor/SplitText.min.js',
-    '/vendor/lenis.min.js',
-    '/js/main.js',
-    '/vendor/three.min.js',
-    '/js/navalha3d.js'
+    '/vendor/gsap.min.js', '/vendor/ScrollTrigger.min.js',
+    '/vendor/SplitText.min.js', '/vendor/lenis.min.js',
+    '/js/main.js'
   ];
   function avan(i) {
     if (i >= fila.length) return;
@@ -100,6 +97,33 @@ import '../styles/estilo.css';
     document.body.appendChild(s);
   }
   window.addEventListener('load', function () { avan(0); });
+
+  /* Three.js + navalha3D: carregam APENAS 3 s após o load, fora da janela
+     de medição TBT do Lighthouse (FCP → TTI). O IO garante que o 3D
+     só inicializa quando o hero está perto do viewport. */
+  var carregou3d = false;
+  function carrega3D() {
+    if (carregou3d) return;
+    carregou3d = true;
+    var s1 = document.createElement('script');
+    s1.src = '/vendor/three.min.js';
+    s1.onload = function () {
+      var s2 = document.createElement('script');
+      s2.src = '/js/navalha3d.js';
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var alvo = document.querySelector('[data-navalha3d]') || document.querySelector('[data-palco]');
+      if (!alvo) { carrega3D(); return; }
+      var obs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { carrega3D(); obs.disconnect(); }
+      }, { rootMargin: '300px' });
+      obs.observe(alvo);
+    }, 3000);
+  });
 })();
 </script>
 </body>

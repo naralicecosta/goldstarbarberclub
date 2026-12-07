@@ -366,10 +366,9 @@
     }
     function pararRespiro() { cancelAnimationFrame(loopRespiro); loopRespiro = 0; }
 
-    // Primeira interação (toque, scroll) arranca a respiração
+    // Respiração arranca na primeira interação real do usuário
     window.addEventListener('pointerdown', iniciarRespiro, { once: true, passive: true });
     window.addEventListener('scroll', iniciarRespiro, { once: true, passive: true });
-    setTimeout(iniciarRespiro, 8000); // fallback: arranca sozinha após 8s de inatividade
     // Mouse e atualizações de scroll disparam renders imediatos
     window.addEventListener('pointermove', pedirRender, { passive: true });
     window.addEventListener('fio:scroll', pedirRender);
