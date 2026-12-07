@@ -1,5 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+import fachada from '../assets/img/fachada.png';
+import fachadaNoite from '../assets/img/fachada-noite.png';
+import fachadaDia from '../assets/img/fachada-dia.png';
+import igCorte from '../assets/img/ig-corte.png';
+import igDegrade from '../assets/img/ig-degrade.png';
+import icoTesoura from '../assets/img/icones/tesoura.webp';
+import icoMaquina from '../assets/img/icones/maquina.webp';
+import icoEspuma from '../assets/img/icones/espuma.webp';
+import icoToalha from '../assets/img/icones/toalha.webp';
+import icoEscova from '../assets/img/icones/escova.webp';
+import icoPente from '../assets/img/icones/pente.webp';
+import icoTimer from '../assets/img/icones/timer.webp';
+import icoRelogio from '../assets/img/icones/relogio.webp';
+import icoPino from '../assets/img/icones/pino.webp';
 ---
 <Layout>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -78,7 +94,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <div class="abertura" aria-labelledby="abertura-t" role="group">
-        <img class="abertura__foto" src="/img/fachada.png" width="662" height="551" alt="Fachada da Gold Star Barber Club à noite, letreiro dourado iluminado e interior visível pelas vitrines" loading="lazy" decoding="async">
+        <Image class="abertura__foto" src={fachada} width={662} height={551} alt="Fachada da Gold Star Barber Club à noite, letreiro dourado iluminado e interior visível pelas vitrines" loading="lazy" decoding="async" />
         <div class="abertura__txt">
           <h2 class="abertura__titulo" id="abertura-t">Hora marcada, cadeira reservada e <em>experiência de alto nível.</em></h2>
           <ul class="abertura__fatos">
@@ -103,7 +119,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="dente__corpo" id="d0">
           <img class="dente__foto" src="/img/barba-tesoura.webp" width="1000" height="1506" alt="Barbeiro realizando corte masculino com tesoura profissional" loading="lazy" decoding="async">
           <div class="dente__info">
-            <img class="dente__ico" src="/img/icones/tesoura.webp" width="500" height="500" alt="" loading="lazy">
+            <Image class="dente__ico" src={icoTesoura} width={96} height={96} alt="" loading="lazy" />
             <p class="dente__txt">Corte social, clássico ou moderno, todo na tesoura, com lavagem e finalização profissional.</p>
             <p class="dente__meta"><span>40 min de cadeira</span><span class="dente__valor">R$ 45</span></p>
             <button class="dente__add" type="button" data-add="corte"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr na comanda</span></button>
@@ -115,7 +131,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="dente__corpo" id="d1">
           <img class="dente__foto" src="/img/maquina-close.webp" width="1000" height="1500" alt="Máquina de corte fazendo degradê na lateral da cabeça" loading="lazy" decoding="async">
           <div class="dente__info">
-            <img class="dente__ico" src="/img/icones/maquina.webp" width="500" height="500" alt="" loading="lazy">
+            <Image class="dente__ico" src={icoMaquina} width={96} height={96} alt="" loading="lazy" />
             <p class="dente__txt">Low, mid ou high fade, com transição perfeita na máquina e acabamento na navalha.</p>
             <p class="dente__meta"><span>35 min de cadeira</span><span class="dente__valor">R$ 40</span></p>
             <button class="dente__add" type="button" data-add="degrade"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr na comanda</span></button>
@@ -127,7 +143,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="dente__corpo" id="d2">
           <img class="dente__foto" src="/img/toalha-vapor.webp" width="1400" height="931" alt="Barbeiro preparando a barba de um cliente com toalha quente" loading="lazy" decoding="async">
           <div class="dente__info">
-            <img class="dente__ico" src="/img/icones/espuma.webp" width="500" height="500" alt="" loading="lazy">
+            <Image class="dente__ico" src={icoEspuma} width={96} height={96} alt="" loading="lazy" />
             <p class="dente__txt">Toalha quente, espuma profissional, navalha com lâmina nova e acabamento impecável.</p>
             <p class="dente__meta"><span>30 min de cadeira</span><span class="dente__valor">R$ 35</span></p>
             <button class="dente__add" type="button" data-add="barba"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr na comanda</span></button>
@@ -139,7 +155,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="dente__corpo" id="d3">
           <img class="dente__foto" src="/img/navalha-nuca.webp" width="1000" height="1498" alt="Barbeiro finalizando contorno da nuca com a navalha" loading="lazy" decoding="async">
           <div class="dente__info">
-            <img class="dente__ico" src="/img/icones/toalha.webp" width="500" height="500" alt="" loading="lazy">
+            <Image class="dente__ico" src={icoToalha} width={96} height={96} alt="" loading="lazy" />
             <p class="dente__txt">Corte completo mais barba na navalha em uma sessão. Economia de R$ 10 em relação ao avulso.</p>
             <p class="dente__meta"><span>60 min de cadeira</span><span class="dente__valor">R$ 70</span></p>
             <button class="dente__add" type="button" data-add="combo"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr na comanda</span></button>
@@ -151,7 +167,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="dente__corpo" id="d4">
           <img class="dente__foto" src="/img/lavatorio.webp" width="1400" height="829" alt="Lavatório da barbearia com produtos profissionais de cuidado facial" loading="lazy" decoding="async">
           <div class="dente__info">
-            <img class="dente__ico" src="/img/icones/escova.webp" width="500" height="500" alt="" loading="lazy">
+            <Image class="dente__ico" src={icoEscova} width={96} height={96} alt="" loading="lazy" />
             <p class="dente__txt">Limpeza profunda com esfoliação, vapor, extração e máscara hidratante. Pele renovada.</p>
             <p class="dente__meta"><span>40 min de cadeira</span><span class="dente__valor">R$ 60</span></p>
             <button class="dente__add" type="button" data-add="limpeza"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr na comanda</span></button>
@@ -163,7 +179,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="dente__corpo" id="d5">
           <img class="dente__foto" src="/img/corte-maquina.webp" width="1400" height="933" alt="Tratamento de barboterapia com toalha quente e produtos premium" loading="lazy" decoding="async">
           <div class="dente__info">
-            <img class="dente__ico" src="/img/icones/pente.webp" width="500" height="500" alt="" loading="lazy">
+            <Image class="dente__ico" src={icoPente} width={96} height={96} alt="" loading="lazy" />
             <p class="dente__txt">Tratamento completo da barba com toalha quente, óleos essenciais, hidratação e massagem relaxante.</p>
             <p class="dente__meta"><span>45 min de cadeira</span><span class="dente__valor">R$ 70</span></p>
             <button class="dente__add" type="button" data-add="barboterapia"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr na comanda</span></button>
@@ -270,7 +286,7 @@ import Layout from '../layouts/Layout.astro';
           </dl>
           <div class="comanda__total">
             <p><span>Total estimado</span><strong data-comanda-total>R$ 0</strong></p>
-            <p class="comanda__tempo"><img src="/img/icones/timer.webp" width="500" height="500" alt="" loading="lazy"><span data-comanda-tempo>0 min de cadeira</span></p>
+            <p class="comanda__tempo"><Image src={icoTimer} width={48} height={48} alt="" loading="lazy" /><span data-comanda-tempo>0 min de cadeira</span></p>
           </div>
           <a class="botao botao--laranja comanda__enviar" data-comanda-enviar href="https://wa.me/5584900000000" target="_blank" rel="noopener noreferrer" aria-disabled="true"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Mandar comanda no WhatsApp</span></a>
           <p class="comanda__aviso" data-comanda-aviso>Escolha ao menos um serviço e um dia para mandar.</p>
@@ -312,19 +328,19 @@ import Layout from '../layouts/Layout.astro';
     </div>
     <div class="instagram__grade">
       <a class="instagram__item" href="https://instagram.com/goldstarbarber.club" target="_blank" rel="noopener noreferrer">
-        <img src="/img/fachada.png" width="662" height="551" alt="Fachada da Gold Star à noite" loading="lazy" decoding="async">
+        <Image src={fachada} width={662} height={551} alt="Fachada da Gold Star à noite" loading="lazy" decoding="async" />
       </a>
       <a class="instagram__item" href="https://instagram.com/goldstarbarber.club" target="_blank" rel="noopener noreferrer">
-        <img src="/img/ig-degrade.png" width="271" height="309" alt="Resultado de degradê com linhas limpas" loading="lazy" decoding="async">
+        <Image src={igDegrade} width={271} height={309} alt="Resultado de degradê com linhas limpas" loading="lazy" decoding="async" />
       </a>
       <a class="instagram__item" href="https://instagram.com/goldstarbarber.club" target="_blank" rel="noopener noreferrer">
-        <img src="/img/fachada-noite.png" width="450" height="648" alt="Barbearia Gold Star à noite com barbeiros atendendo" loading="lazy" decoding="async">
+        <Image src={fachadaNoite} width={450} height={648} alt="Barbearia Gold Star à noite com barbeiros atendendo" loading="lazy" decoding="async" />
       </a>
       <a class="instagram__item" href="https://instagram.com/goldstarbarber.club" target="_blank" rel="noopener noreferrer">
-        <img src="/img/ig-corte.png" width="277" height="280" alt="Corte masculino finalizado, perfil lateral" loading="lazy" decoding="async">
+        <Image src={igCorte} width={277} height={280} alt="Corte masculino finalizado, perfil lateral" loading="lazy" decoding="async" />
       </a>
       <a class="instagram__item" href="https://instagram.com/goldstarbarber.club" target="_blank" rel="noopener noreferrer">
-        <img src="/img/fachada-dia.png" width="832" height="712" alt="Fachada da Gold Star durante o dia" loading="lazy" decoding="async">
+        <Image src={fachadaDia} width={832} height={712} alt="Fachada da Gold Star durante o dia" loading="lazy" decoding="async" />
       </a>
       <a class="instagram__item instagram__item--cta" href="https://instagram.com/goldstarbarber.club" target="_blank" rel="noopener noreferrer">
         <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>
@@ -337,14 +353,14 @@ import Layout from '../layouts/Layout.astro';
   <section class="casa" id="casa" aria-labelledby="casa-t">
     <h2 class="titulo-secao" id="casa-t" data-split>Referência em Natal, <em>experiência que marca.</em></h2>
     <div class="bento">
-      <figure class="bento__c bento__c--porta" data-tilt><img src="/img/fachada-noite.png" width="450" height="648" alt="Barbearia Gold Star à noite, barbeiros atendendo clientes através da vitrine" loading="lazy" decoding="async"></figure>
+      <figure class="bento__c bento__c--porta" data-tilt><Image src={fachadaNoite} width={450} height={648} alt="Barbearia Gold Star à noite, barbeiros atendendo clientes através da vitrine" loading="lazy" decoding="async" /></figure>
       <div class="bento__c bento__c--num">
         <p class="num"><span data-conta="3000">3.000</span></p>
         <p>clientes atendidos com excelência e dedicação.</p>
       </div>
       <figure class="bento__c bento__c--laranja" data-tilt><img src="/img/ferramentas-laranja.webp" width="1300" height="1040" alt="Tesouras, navalha, máquina e pentes organizados sobre a bancada" loading="lazy" decoding="async"></figure>
       <div class="bento__c bento__c--icone">
-        <img src="/img/icones/relogio.webp" width="500" height="500" alt="" loading="lazy">
+        <Image src={icoRelogio} width={96} height={96} alt="" loading="lazy" />
         <p>Pontualidade é compromisso: <strong>horário marcado, horário respeitado.</strong></p>
       </div>
       <div class="bento__c bento__c--verde">
@@ -369,7 +385,7 @@ import Layout from '../layouts/Layout.astro';
         <a class="botao botao--linha" href="tel:+5584900000000"><span>(84) 9 0000-0000</span></a>
       </div>
       <iframe class="visita__mapa" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d500!2d-35.2309109!3d-5.7083998!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7b3a9d32e895691%3A0x6b634a11e1319a82!2sGold%20star!5e0!3m2!1spt-BR!2sbr" title="Localização da Gold Star Barber Club & Cuidados Masculinos no Google Maps"></iframe>
-      <img class="visita__pino" src="/img/icones/pino.webp" width="500" height="500" alt="" loading="lazy">
+      <Image class="visita__pino" src={icoPino} width={96} height={96} alt="" loading="lazy" />
     </div>
     <div class="duvidas">
       <h3 class="duvidas__titulo">Perguntas frequentes</h3>

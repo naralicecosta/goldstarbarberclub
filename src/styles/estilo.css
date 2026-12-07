@@ -5,7 +5,7 @@
    (a ponta dos dentes é arredondada, como num pente de verdade).
    ========================================================= */
 
-@font-face { font-family: "Panchang"; src: url("/fonts/panchang-800.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Panchang"; src: url("/fonts/panchang-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Panchang"; src: url("/fonts/panchang-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -212,7 +212,7 @@ em { font-style: normal; }
 .navalha3d__reserva {
   display: none; position: absolute; left: 50%; top: 50%; width: min(80vw, 900px); aspect-ratio: 1200 / 627;
   transform: translate(-50%, -48%);
-  background: url("../img/navalha-reserva.webp") center / contain no-repeat;
+  background: url("/img/navalha-reserva.webp") center / contain no-repeat;
 }
 html:not(.js) .navalha3d__reserva, .navalha3d.sem3d .navalha3d__reserva { display: block; }
 
