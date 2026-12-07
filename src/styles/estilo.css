@@ -5,7 +5,7 @@
    (a ponta dos dentes é arredondada, como num pente de verdade).
    ========================================================= */
 
-@font-face { font-family: "Panchang"; src: url("/fonts/panchang-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Panchang"; src: url("/fonts/panchang-800.woff2") format("woff2"); font-weight: 800; font-display: optional; }
 @font-face { font-family: "Panchang"; src: url("/fonts/panchang-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
